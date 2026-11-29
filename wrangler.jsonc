@@ -1,7 +1,16 @@
 {
   "name": "ashiato-map",
+  "main": "worker.js",
   "compatibility_date": "2026-11-29",
   "assets": {
-    "directory": "."
-  }
+    "directory": ".",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ashiato-map-db",
+      "database_id": "ace2044c-0077-4a5c-9e7b-6dd096f31a0f"
+    }
+  ]
 }

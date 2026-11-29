@@ -415,7 +415,7 @@
 
     <div id="error-message" class="error-message" role="alert" hidden>
       <strong>記録を読み込めませんでした</strong>
-      <p>records.json を確認し、Webサーバー経由でページを開き直してください。</p>
+      <p>しばらく待ってからページを開き直してください。</p>
     </div>
   </main>
 
@@ -451,7 +451,7 @@
     let markersById = new Map();
 
     async function fetchRecords() {
-      const response = await fetch("./records.json");
+      const response = await fetch("/api/records");
       if (!response.ok) {
         throw new Error("記録データの取得に失敗しました: " + response.status);
       }
