@@ -423,10 +423,18 @@
   <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
   <script>
     const map = L.map("map", { zoomControl: false, tap: true });
-    L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
+    const maptilerLayer = L.tileLayer("https://api.maptiler.com/maps/streets-v2/{z}/{x}/{y}.png?key=9TPqdg5GKO6cD29nSWG8", {
+      tileSize: 512,
+      zoomOffset: -1,
+      maxZoom: 20,
+      attribution: '<a href="https://www.maptiler.com/copyright/" target="_blank">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright" target="_blank">© OpenStreetMap contributors</a>'
+    });
+    const gsiLayer = L.tileLayer("https://cyberjapandata.gsi.go.jp/xyz/pale/{z}/{x}/{y}.png", {
       maxZoom: 18,
       attribution: '<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank">地理院タイル</a>'
-    }).addTo(map);
+    });
+    maptilerLayer.addTo(map);
+    L.control.layers({ "MapTiler": maptilerLayer, "地理院タイル（淡色）": gsiLayer }, null, { position: "topright" }).addTo(map);
     L.control.zoom({ position: "bottomright" }).addTo(map);
 
     const markerLayer = L.markerClusterGroup({
